@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ankur Classes | Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #818cf8;
+            --primary-hover: #6366f1;
+            --bg-color: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: rgba(255, 255, 255, 0.1);
+            --input-bg: #0f172a;
+        }
+
+        * { box-sizing: border-box; margin:0; padding:0; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            background-image: radial-gradient(at 0% 0%, hsla(253,16%,15%,1) 0, transparent 50%), radial-gradient(at 100% 100%, hsla(225,39%,10%,1) 0, transparent 50%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: var(--text-main);
+            padding: 20px;
+        }
+
+        .login-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            width: 100%;
+            max-width: 420px;
+            padding: 48px 40px;
+            border-radius: 28px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+            text-align: center;
+        }
+
+        .brand-logo {
+            width: 72px;
+            height: 72px;
+            background: linear-gradient(135deg, var(--primary), #4f46e5);
+            color: white;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: 800;
+            margin: 0 auto 28px;
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+        }
+
+        h1 { font-size: 1.5rem; font-weight:700; margin-bottom:4px; }
+        h2 { font-size:1.1rem; font-weight:500; color: var(--text-muted); margin-bottom:32px; }
+
+        .input-group { text-align:left; margin-bottom:24px; }
+        .input-group label { display:block; font-size:0.8rem; font-weight:600; color: var(--text-muted); margin-bottom:8px; margin-left:4px; }
+
+        input {
+            width: 100%; padding:14px 18px;
+            background: var(--input-bg);
+            border:1px solid var(--border-color);
+            border-radius:14px;
+            font-size:1rem; color:white; font-family:inherit;
+            transition: all 0.2s cubic-bezier(0.4,0,0.2,1); outline:none;
+        }
+
+        input:focus { border-color: var(--primary); background:#1e293b; box-shadow:0 0 0 4px rgba(129,140,248,0.15); }
+
+        #loginBtn {
+            width:100%; padding:16px;
+            background: var(--primary); color:white;
+            border:none; border-radius:14px;
+            font-size:1rem; font-weight:600; cursor:pointer; transition:0.2s;
+        }
+
+        #loginBtn:hover { background: var(--primary-hover); transform: translateY(-1px); box-shadow:0 10px 15px -3px rgba(0,0,0,0.3); }
+        #loginBtn:active { transform: translateY(0); }
+
+        #msg {
+            margin-top:24px; font-size:0.9rem;
+            min-height:20px; border-radius:10px;
+            padding:10px; display:none;
+        }
+
+        .error-msg { color:#fca5a5; background: rgba(127,29,29,0.3); border:1px solid rgba(127,29,29,0.5); display:block !important; }
+        .success-msg { color:#6ee7b7; background: rgba(6,78,59,0.3); border:1px solid rgba(6,78,59,0.5); display:block !important; }
+
+        .footer-links { margin-top:36px; font-size:0.875rem; color: var(--text-muted); }
+        .footer-links a { color: var(--primary); text-decoration:none; font-weight:500; }
+        .footer-links a:hover { color:white; }
+
+        .loading { opacity:0.6; cursor:not-allowed; }
+    </style>
+</head>
+<body>
+
+    <div class="login-card">
+        <div class="brand-logo">AC</div>
+        <h1>Ankur Classes</h1>
+        <h2>Portal Login</h2>
+
+        <div class="input-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" placeholder="Enter your ID" autocomplete="username">
+        </div>
+
+        <div class="input-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="••••••••" autocomplete="current-password">
+        </div>
+
+        <button id="loginBtn">Sign In</button>
+        <p id="msg"></p>
+
+        <div class="footer-links">
+            <a href="#">Forgot password?</a>
+            <div style="margin-top:12px; opacity:0.7;">Ankur Classes v2.0</div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const loginBtn = document.getElementById('loginBtn');
+            const msg = document.getElementById('msg');
+            const usernameInput = document.getElementById('username');
+            const passwordInput = document.getElementById('password');
+
+            loginBtn.addEventListener('click', async () => {
+                const user = usernameInput.value.trim();
+                const pass = passwordInput.value.trim();
+
+                msg.className = ''; msg.textContent=''; msg.style.display='none';
+                if(!user || !pass){
+                    msg.textContent = "Please enter both credentials."; msg.className='error-msg'; msg.style.display='block';
+                    return;
+                }
+
+                loginBtn.textContent = "Connecting..."; loginBtn.classList.add('loading');
+
+                try {
+                    // First try admin login
+                    let response = await fetch("https://your-backend-url.onrender.com/admin/login", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ username: user, password: pass })
+                    });
+                    let data = await response.json();
+
+                    if(response.ok){
+                        localStorage.setItem("role", "admin");
+                        localStorage.setItem("name", user);
+                        window.location.href = "admin.html";
+                        return;
+                    }
+
+                    // Try student login
+                    response = await fetch("https://your-backend-url.onrender.com/student/login", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ username: user, password: pass })
+                    });
+                    data = await response.json();
+
+                    if(response.ok){
+                        localStorage.setItem("role", "student");
+                        localStorage.setItem("token", data.access_token);
+                        localStorage.setItem("student_id", data.student_id);
+                        localStorage.setItem("name", data.name);
+                        window.location.href = "student.html";
+                    } else {
+                        msg.textContent = data.detail || data.message || "Invalid credentials";
+                        msg.className='error-msg'; msg.style.display='block';
+                    }
+                } catch(err){
+                    console.error(err);
+                    msg.textContent = "Error connecting to backend"; msg.className='error-msg'; msg.style.display='block';
+                } finally {
+                    loginBtn.textContent="Sign In"; loginBtn.classList.remove('loading');
+                }
+            });
+
+            [usernameInput,passwordInput].forEach(input=>{
+                input.addEventListener('keypress',(e)=>{if(e.key==='Enter') loginBtn.click();});
+            });
+        });
+    </script>
+
+</body>
+</html>
